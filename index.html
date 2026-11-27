@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byteora – Artificial Intelligence Explained Simply: How AI Learns, What It Can Do and Where It Falls Short</title>
+<meta name="description" content="Byteora is an educational guide to artificial intelligence for beginners: what AI is, how machine learning works, how generative AI creates text and images, its limits, and how to use it responsibly.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+<style>
+:root{--red:#c1121f;--red2:#9d0d18;--slate:#1f2933;--slate2:#3e4c59;--bg:#f7f8fa;--paper:#fff;--cool:#eceff3;--mut:#5d6b79;--line:#d6dce3;--txt:#222b35}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Georgia','Times New Roman',serif;color:var(--txt);background:var(--bg);line-height:1.82;font-size:18px}
+h1,h2,h3,nav,.btn,.kick,.ch,.key b{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,sans-serif}
+a{color:var(--red)}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 26px}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:15px;padding-bottom:15px}
+.logo{font:900 26px 'Helvetica Neue',Arial,sans-serif;color:var(--slate);text-decoration:none;letter-spacing:-.6px}
+.logo b{color:var(--red)}
+nav a{color:var(--slate2);text-decoration:none;margin-left:21px;font-size:14.5px;font-weight:600}
+nav a:hover{color:var(--red)}
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;padding-top:76px;padding-bottom:76px}
+.kick{display:inline-block;color:var(--red);font-weight:800;letter-spacing:2.2px;text-transform:uppercase;font-size:12.5px;margin-bottom:18px;border-top:3px solid var(--red);padding-top:8px}
+h1{font-size:clamp(33px,4.7vw,54px);line-height:1.1;color:var(--slate);letter-spacing:-1.2px;margin-bottom:20px}
+.hero p{font-size:20px;color:var(--mut);max-width:560px;margin-bottom:30px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:14px 30px;font-size:15.5px;letter-spacing:.3px}
+.btn:hover{background:var(--red2)}
+.hero img{width:100%;height:440px;object-fit:cover;background:#c9d1da}
+section{padding:80px 0}
+.paper{background:var(--paper)}
+.cool{background:var(--cool)}
+.dark{background:var(--slate);color:#d5dde5}
+.dark h2,.dark h3{color:#fff}
+.ch{display:block;font-size:13px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.dark .ch{color:#ff8a93}
+h2{font-size:clamp(27px,3.3vw,38px);line-height:1.18;color:var(--slate);margin-bottom:18px;letter-spacing:-.6px}
+h3{font-size:19px;color:var(--slate);margin:4px 0 8px}
+.lead{max-width:800px;color:var(--mut);font-size:19.5px;margin-bottom:34px}
+p+p{margin-top:15px}
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:start}
+.duo.rev{grid-template-columns:.9fr 1.1fr}
+.duo img{width:100%;height:400px;object-fit:cover;background:#c9d1da}
+.duo.rev img{order:-1}
+.key{border-left:6px solid var(--red);background:var(--cool);padding:22px 24px;margin-top:24px}
+.paper .key{background:var(--bg)}
+.key b{display:block;font-size:12.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.key p{font-size:16.5px;color:var(--slate2);line-height:1.7;margin:0}
+.ex{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:var(--paper)}
+.ex div{padding:26px 22px;border-right:1px solid var(--line)}
+.ex div:last-child{border-right:0}
+.ex p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:15.3px;color:var(--mut);line-height:1.65}
+.ex h3{color:var(--red)}
+.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);background:var(--paper)}
+.cmp>div{padding:30px}
+.cmp>div:first-child{border-right:1px solid var(--line)}
+.cmp p{font-size:16.5px;color:var(--mut);line-height:1.72}
+.cmp .t{font:800 12.5px 'Helvetica Neue',Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:var(--red);margin-bottom:8px;display:block}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.st{border-top:3px solid #ff8a93;padding-top:18px}
+.st:before{counter-increment:s;content:"0" counter(s);display:block;font:900 34px 'Helvetica Neue',Arial,sans-serif;color:#ff8a93;line-height:1;margin-bottom:10px}
+.st p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:15.5px;color:#bdc8d3;line-height:1.68}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.gal img{width:100%;height:230px;object-fit:cover;background:#c9d1da}
+.lim{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.lm{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--red);padding:26px}
+.lm p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:15.8px;color:var(--mut);line-height:1.7}
+.rule{display:grid;grid-template-columns:repeat(2,1fr);gap:0 44px}
+.rl{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rl i{flex:0 0 34px;height:34px;background:var(--red);color:#fff;font:800 15px 'Helvetica Neue',Arial,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.rl p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:16px;color:var(--mut);line-height:1.7;margin:0}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 44px}
+.gl div{padding:14px 0;border-bottom:1px solid var(--line);font-family:'Helvetica Neue',Arial,sans-serif;font-size:16px;color:var(--mut);line-height:1.65}
+.gl b{color:var(--slate)}
+.faq{max-width:900px;margin:0 auto}
+.faq details{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--red);padding:17px 22px;margin-bottom:13px}
+.faq summary{cursor:pointer;font:700 17px 'Helvetica Neue',Arial,sans-serif;color:var(--slate)}
+.faq p{margin-top:11px;color:var(--mut);font-size:16.5px}
+.disc{background:#fff6df;border:1px solid #e8d39b;padding:28px 30px}
+.disc h2{font-size:23px;margin-bottom:10px}
+.disc p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:15.5px;color:#4a4326;line-height:1.7}
+footer{background:#10161d;color:#a6b2bf;padding:46px 0 30px;font-size:15px;font-family:'Helvetica Neue',Arial,sans-serif}
+footer a{color:#eef2f6;margin-right:20px}
+footer p{margin-top:14px;max-width:900px;line-height:1.6}
+@media(max-width:1000px){.hero .wrap,.duo,.duo.rev,.ex,.cmp,.loop,.gal,.lim,.rule,.gl{grid-template-columns:1fr}.hero img{height:280px}.duo img{height:280px}.duo.rev img{order:0}.ex div{border-right:0;border-bottom:1px solid var(--line)}.cmp>div:first-child{border-right:0;border-bottom:1px solid var(--line)}section{padding:54px 0}nav a{margin:0 14px 0 0}.hero .wrap{padding-top:46px;padding-bottom:50px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<a class="logo" href="#top">Byte<b>ora</b></a>
+<nav>
+<a href="#what">What is AI</a>
+<a href="#learning">Machine learning</a>
+<a href="#training">How models learn</a>
+<a href="#generative">Generative AI</a>
+<a href="#limits">Limits</a>
+<a href="#responsible">Using it well</a>
+<a href="#faq">FAQ</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+<div class="wrap">
+<div>
+<span class="kick">AI for Beginners</span>
+<h1>Byteora: Artificial Intelligence, Explained Without the Hype</h1>
+<p>AI is in the news every day, yet many people are unsure what it actually is. Byteora explains in plain language how AI works, how it learns from data, what it is good at, where it makes mistakes and how to use it sensibly.</p>
+<a class="btn" href="#what">Read the Guide</a>
+</div>
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1100&q=70" alt="Abstract visual representing artificial intelligence" width="1100" height="440">
+</div>
+</div>
+
+<section class="paper" id="what">
+<div class="wrap duo">
+<div>
+<span class="ch">Chapter 1</span>
+<h2>So, What Is Artificial Intelligence?</h2>
+<p>Artificial intelligence, or AI, is a broad term for computer systems that perform tasks which normally need human-like abilities, such as recognising speech, understanding language, spotting patterns in pictures or making recommendations.</p>
+<p>It is important to know what AI is not. Today's AI systems do not think or feel like people, and they have no real understanding of the world in the way humans do. They are tools built by people, trained on data and designed for particular jobs. Most AI in use today is "narrow", meaning it does one kind of task well, rather than being able to do anything a person can.</p>
+<div class="key"><b>Key idea</b><p>AI is software that finds patterns in data and uses them to make predictions or produce outputs. It is powerful at some tasks and unreliable at others.</p></div>
+</div>
+<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=70" alt="A friendly small robot figure on a table" width="1000" height="400" loading="lazy">
+</div>
+</section>
+
+<section class="cool" id="examples">
+<div class="wrap">
+<span class="ch">Everyday Examples</span>
+<h2>Where You Already Meet AI</h2>
+<p class="lead">You may be using AI more than you realise. These common features rely on it in one form or another.</p>
+<div class="ex">
+<div><h3>Voice and Text</h3><p>Voice assistants, dictation, automatic captions and translation tools turn speech into text or convert between languages.</p></div>
+<div><h3>Recommendations</h3><p>Streaming and shopping services suggest things you might like based on patterns in what people watch or view.</p></div>
+<div><h3>Photos and Cameras</h3><p>Phones group photos by faces or scenes, improve low-light pictures and help recognise objects.</p></div>
+<div><h3>Maps and Navigation</h3><p>Traffic estimates and route suggestions are produced by combining large amounts of location and timing data.</p></div>
+</div>
+</div>
+</section>
+
+<section class="paper" id="learning">
+<div class="wrap">
+<span class="ch">Chapter 2</span>
+<h2>Rules Versus Learning</h2>
+<p class="lead">There are two broad ways to make software do something clever. Understanding the difference explains why modern AI is so different from older programs.</p>
+<div class="cmp">
+<div><span class="t">Traditional Programming</span><p>A programmer writes exact rules: if this happens, do that. This works very well when the rules are clear, such as calculating a total or sorting a list. It struggles with messy tasks, like recognising a handwritten letter, where the rules are almost impossible to write down.</p></div>
+<div><span class="t">Machine Learning</span><p>Instead of writing rules, developers show a program many examples and let it discover patterns itself. After seeing thousands of labelled examples of handwritten letters, for instance, it can learn to recognise new ones it has never seen.</p></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="training">
+<div class="wrap">
+<span class="ch">Chapter 3</span>
+<h2>How a Machine Learning Model Learns</h2>
+<p class="lead" style="color:#c3cdd7">Think of teaching a child to recognise animals by showing lots of pictures. Machine learning follows a similar loop, only with far more examples and much faster repetition.</p>
+<div class="loop">
+<div class="st"><h3>Collect Data</h3><p>Examples are gathered, such as pictures, text or numbers. The quality and variety of this data strongly affect the result.</p></div>
+<div class="st"><h3>Train the Model</h3><p>The model makes guesses, compares them to the right answers, and adjusts its internal settings again and again to reduce its mistakes.</p></div>
+<div class="st"><h3>Test It</h3><p>The model is tried on new examples it has not seen. This shows whether it has truly learned patterns or only memorised.</p></div>
+<div class="st"><h3>Use and Improve</h3><p>Once it performs well enough, it is put to use. Developers keep monitoring it and update it as conditions change.</p></div>
+</div>
+<div class="gal">
+<img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=800&q=70" alt="A humanoid robot head in soft light" width="800" height="230" loading="lazy">
+<img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=70" alt="Mathematical equations written on a chalkboard" width="800" height="230" loading="lazy">
+<img src="https://images.unsplash.com/photo-1516110833967-0b5716ca1387?auto=format&fit=crop&w=800&q=70" alt="Glowing network of connected points" width="800" height="230" loading="lazy">
+</div>
+</div>
+</section>
+
+<section class="paper" id="generative">
+<div class="wrap duo rev">
+<img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1000&q=70" alt="A hand reaching toward a digital interface" width="1000" height="400" loading="lazy">
+<div>
+<span class="ch">Chapter 4</span>
+<h2>Generative AI: Tools That Create</h2>
+<p>Generative AI refers to systems that produce new content, such as text, images, audio or code, based on patterns learned from large collections of examples. When you type a request, called a prompt, the system predicts what output best fits it.</p>
+<p>A text model, for example, works by predicting likely next words based on everything it has learned and on your prompt. This can produce fluent, useful writing, but it is not the same as looking up verified facts or understanding the subject like an expert does.</p>
+<div class="key"><b>Key idea</b><p>Generative AI is very good at producing plausible-sounding results. Plausible is not always the same as correct, so important output should always be checked.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cool" id="limits">
+<div class="wrap">
+<span class="ch">Chapter 5</span>
+<h2>Where AI Falls Short</h2>
+<p class="lead">Knowing the limits matters as much as knowing the strengths. These are some common weaknesses worth keeping in mind.</p>
+<div class="lim">
+<div class="lm"><h3>It Can Be Wrong</h3><p>AI can state incorrect information confidently, sometimes inventing details, sources or numbers that do not exist. This is often called a "hallucination".</p></div>
+<div class="lm"><h3>It Can Reflect Bias</h3><p>Models learn from human-made data, which may contain unfair patterns or gaps. Those can show up in the results.</p></div>
+<div class="lm"><h3>It May Be Out of Date</h3><p>A model only knows what it was trained on, which may be months or years old, unless it is connected to current sources.</p></div>
+<div class="lm"><h3>It Lacks True Understanding</h3><p>AI does not have common sense, personal experience or moral judgement, and can misread context or nuance.</p></div>
+<div class="lm"><h3>Privacy Matters</h3><p>Information typed into some tools may be stored or used in ways you do not expect, so check each service's policies.</p></div>
+<div class="lm"><h3>It Needs Oversight</h3><p>For decisions that affect health, money, safety or legal rights, a qualified person should review and take responsibility.</p></div>
+</div>
+</div>
+</section>
+
+<section class="paper" id="responsible">
+<div class="wrap">
+<span class="ch">Chapter 6</span>
+<h2>Using AI Sensibly</h2>
+<p class="lead">AI tools can be helpful for brainstorming, summarising, drafting and learning. These habits help you get the benefit while reducing risk.</p>
+<div class="rule">
+<div class="rl"><i>01</i><p><strong>Verify important facts.</strong> Check key claims against reliable, original sources before relying on them.</p></div>
+<div class="rl"><i>02</i><p><strong>Protect sensitive information.</strong> Avoid entering passwords, financial details, health records or private data about others.</p></div>
+<div class="rl"><i>03</i><p><strong>Keep a human in the loop.</strong> Treat AI output as a draft or suggestion, not a final decision.</p></div>
+<div class="rl"><i>04</i><p><strong>Be clear in your requests.</strong> Specific, well-explained prompts usually give more useful results than vague ones.</p></div>
+<div class="rl"><i>05</i><p><strong>Respect others' work.</strong> Follow copyright, school and workplace rules, and be honest about when AI helped.</p></div>
+<div class="rl"><i>06</i><p><strong>Stay curious and critical.</strong> Question results, notice patterns in mistakes and keep learning how the tools evolve.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cool" id="glossary">
+<div class="wrap">
+<h2>A Short AI Glossary</h2>
+<div class="gl" style="margin-top:20px">
+<div><b>Model</b> — The trained program that turns inputs into outputs or predictions.</div>
+<div><b>Training data</b> — The examples a model learns from.</div>
+<div><b>Prompt</b> — The instruction or question you give a generative AI tool.</div>
+<div><b>Neural network</b> — A common type of model made of many connected layers of simple calculations, loosely inspired by the brain.</div>
+<div><b>Bias</b> — Systematic unfairness or skew in data or results.</div>
+<div><b>Hallucination</b> — A confident but false or invented output from an AI system.</div>
+</div>
+</div>
+</section>
+
+<section class="paper" id="faq">
+<div class="wrap faq">
+<h2 style="text-align:center">Frequently Asked Questions</h2>
+<details><summary>What is Byteora?</summary><p>Byteora is an informational website that provides general educational content about artificial intelligence. It is not an AI tool, software vendor or training provider.</p></details>
+<details><summary>Is AI the same as a robot?</summary><p>No. Robots are physical machines, while AI is software. Some robots use AI, but most AI runs invisibly in apps and online services.</p></details>
+<details><summary>Can AI think or feel?</summary><p>Current AI systems process patterns in data. They do not have feelings, consciousness or human-like understanding, even when their responses sound natural.</p></details>
+<details><summary>Should I trust what an AI tells me?</summary><p>Use it as a starting point, not the final word. Verify important information with trustworthy sources, especially on health, legal, financial or safety topics.</p></details>
+<details><summary>Do I need technical skills to use AI tools?</summary><p>Not usually. Many tools work through plain-language instructions, though understanding their limits helps you use them well.</p></details>
+<details><summary>Does Byteora sell AI tools, courses or services?</summary><p>No. This page is an educational guide only and does not sell products, courses or services.</p></details>
+</div>
+</section>
+
+<section class="cool">
+<div class="wrap">
+<div class="disc" id="disclaimer">
+<h2>Disclaimer</h2>
+<p>The information on this page is provided for general educational and informational purposes only. Artificial intelligence is a fast-changing field, and Byteora makes no guarantee that the content is complete, current or suitable for any specific purpose. Nothing here is professional technical, legal, medical, financial, educational or safety advice, and no claim is made about the accuracy, reliability or results of any AI tool. Explanations are simplified for general readers. Always verify important information with reliable sources, review the terms and privacy policies of any services you use, and consult a qualified professional for important decisions. Images are used for illustration only. Any third-party names mentioned belong to their respective owners. You use this information at your own discretion and risk. Please also read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<strong style="color:#fff;font-size:20px">Byteora</strong>
+<p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="#disclaimer">Disclaimer</a></p>
+<p>&copy; 2026 Byteora. All rights reserved. This website provides general educational information about artificial intelligence and does not sell products or services.</p>
+</div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Byteora – Artificial Intelligence Explained Simply","description":"Educational beginner's guide to artificial intelligence: what AI is, machine learning, generative AI, its limits and responsible use.","inLanguage":"en"}
+</script>
+</body>
+</html>
